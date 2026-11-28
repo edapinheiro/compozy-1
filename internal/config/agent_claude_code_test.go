@@ -1,8 +1,11 @@
 package config
 
 import (
+	"context"
 	"slices"
 	"testing"
+
+	"github.com/compozy/compozy/internal/resources"
 )
 
 func TestParseAgentDefClaudeCodeOptions(t *testing.T) {
@@ -37,6 +40,21 @@ func TestParseAgentDefClaudeCodeOptions(t *testing.T) {
 		agent, err := ParseAgentDef([]byte("---\nname: qa\n---\n\nPrompt.\n"))
 		if err != nil || agent.ClaudeCode != nil {
 			t.Fatalf("ParseAgentDef() = %#v, %v", agent.ClaudeCode, err)
+		}
+	})
+
+	t.Run("Should keep claude_code through resource validation", func(t *testing.T) {
+		t.Parallel()
+		agent, err := ParseAgentDef([]byte("---\nname: qa\nprovider: claude\nclaude_code:\n  tools: [Bash]\n---\n\nPrompt.\n"))
+		if err != nil {
+			t.Fatal(err)
+		}
+		got, err := validateAgentResourceSpec(context.Background(), resources.ResourceScope{Kind: resources.ResourceScopeKindUser}, agent)
+		if err != nil {
+			t.Fatalf("validateAgentResourceSpec() error = %v", err)
+		}
+		if got.ClaudeCode == nil || !slices.Equal(got.ClaudeCode.Tools, []string{"Bash"}) {
+			t.Fatalf("ClaudeCode lost: %#v", got.ClaudeCode)
 		}
 	})
 }
