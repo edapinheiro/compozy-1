@@ -121,6 +121,8 @@ type StartOpts struct {
 	InputOnly bool
 	// LeanEnvironment excludes unrelated Claude MCP servers, connectors and auto-memory.
 	LeanEnvironment bool
+	// ClaudeCode narrows the Claude Agent Bridge built-in tools, skills and instruction files.
+	ClaudeCode *compozyconfig.ClaudeCodeOptions
 	// IsolateProviderMCP excludes the operator's own Claude MCP servers and claude.ai
 	// connectors, so the session sees only the servers CompozyOS passes and governs.
 	// It keeps auto-memory, which LeanEnvironment also turns off.

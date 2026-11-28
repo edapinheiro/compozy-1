@@ -37,6 +37,7 @@ type AgentDef struct {
 	Toolsets              []string             `json:"toolsets,omitempty"            yaml:"toolsets,omitempty"            toml:"toolsets,omitempty"`
 	DenyTools             []string             `json:"deny_tools,omitempty"          yaml:"deny_tools,omitempty"          toml:"deny_tools,omitempty"`
 	Permissions           string               `json:"permissions,omitempty"         yaml:"permissions,omitempty"         toml:"permissions,omitempty"`
+	ClaudeCode            *ClaudeCodeOptions   `json:"claude_code,omitempty"         yaml:"claude_code,omitempty"         toml:"claude_code,omitempty"`
 	Skills                AgentSkillsConfig    `json:"skills,omitzero"               yaml:"skills,omitempty"              toml:"skills,omitempty"`
 	CategoryPath          []string             `json:"category_path,omitempty"       yaml:"category_path,omitempty"       toml:"category_path,omitempty"`
 	MCPServers            []MCPServer          `json:"mcp_servers,omitempty"         yaml:"mcp_servers,omitempty"         toml:"mcp_servers,omitempty"`
@@ -72,6 +73,7 @@ type parsedAgentDef struct {
 	Toolsets          []string                `yaml:"toolsets,omitempty"            toml:"toolsets,omitempty"`
 	DenyTools         []string                `yaml:"deny_tools,omitempty"          toml:"deny_tools,omitempty"`
 	Permissions       string                  `yaml:"permissions,omitempty"         toml:"permissions,omitempty"`
+	ClaudeCode        *ClaudeCodeOptions      `yaml:"claude_code,omitempty"         toml:"claude_code,omitempty"`
 	Skills            AgentSkillsConfig       `yaml:"skills,omitempty"              toml:"skills,omitempty"`
 	CategoryPath      []string                `yaml:"category_path,omitempty"       toml:"category_path,omitempty"`
 	Accepts           []string                `yaml:"accepts,omitempty"             toml:"accepts,omitempty"`
@@ -375,6 +377,9 @@ func parseAgentDef(content []byte, persisted bool) (AgentDef, error) {
 	}
 	agent.SetAccepts(parsed.Accepts)
 	agent.SetACPOptions(normalizedOptions)
+	if agent.ClaudeCode, err = normalizeClaudeCodeOptions("agent.claude_code", parsed.ClaudeCode); err != nil {
+		return AgentDef{}, err
+	}
 	if len(parsed.Hooks) > 0 {
 		agent.Hooks = make([]hookspkg.HookDecl, 0, len(parsed.Hooks))
 		for idx := range parsed.Hooks {
