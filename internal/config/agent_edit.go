@@ -148,6 +148,9 @@ func agentDefFromParsedFile(
 		return AgentDef{}, fmt.Errorf("parse agent file %q ACP options: %w", path, err)
 	}
 	agent.SetACPOptions(normalizedOptions)
+	if agent.ClaudeCode, err = normalizeClaudeCodeOptions("agent.claude_code", parsed.ClaudeCode); err != nil {
+		return AgentDef{}, fmt.Errorf("parse agent file %q: %w", path, err)
+	}
 	if len(parsed.Hooks) == 0 {
 		return agent, nil
 	}
@@ -166,6 +169,7 @@ func agentDefFromParsedFile(
 func applyAgentDefToParsed(parsed *parsedAgentDef, agent AgentDef) error {
 	parsed.AutoCompactWindow = agent.AutoCompactWindow
 	parsed.LeanEnvironment = agent.LeanEnvironmentValue()
+	parsed.ClaudeCode = agent.ClaudeCode.Clone()
 	parsed.SessionEnv = MergeSessionEnv(nil, agent.SessionEnv)
 	parsed.Name = agent.Name
 	parsed.DisplayName = strings.TrimSpace(agent.DisplayName)

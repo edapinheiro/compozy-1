@@ -76,6 +76,7 @@ func (m *Manager) sessionStartOpts(
 		ShellWaitGuard:     shellWaitGuard,
 		ForwardTraceParent: forwardTraceParent,
 		LeanEnvironment:    sessionLeanEnvironment(s.sessionType, resolved.LeanEnvironmentValue()),
+		ClaudeCode:         resolved.ClaudeCode.Clone(),
 		IsolateProviderMCP: sessionIsolatesProviderMCP(
 			session.AgentDefinition().EffectiveKind(), resolved.LeanEnvironmentValue(),
 		),

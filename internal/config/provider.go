@@ -208,6 +208,7 @@ type ResolvedAgent struct {
 	Toolsets           []string
 	DenyTools          []string
 	Permissions        string
+	ClaudeCode         *ClaudeCodeOptions
 	Harness            ProviderHarness
 	RuntimeProvider    string
 	Transport          string

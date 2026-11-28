@@ -59,6 +59,7 @@ func validateAgentResourceSpec(
 	normalized.SetAccepts(spec.AcceptsValue())
 	normalized.SetSpeed(spec.SpeedValue())
 	normalized.SetACPOptions(spec.ACPOptionsValue())
+	normalized.ClaudeCode = spec.ClaudeCode.Clone()
 	if spec.Capabilities != nil {
 		capabilities, err := normalizeCapabilityCatalog(spec.Capabilities, "agent.capabilities")
 		if err != nil {

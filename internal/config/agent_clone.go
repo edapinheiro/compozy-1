@@ -49,5 +49,6 @@ func CloneAgentDef(agent AgentDef) AgentDef {
 	cloned.SetAccepts(agent.AcceptsValue())
 	cloned.SetSpeed(agent.SpeedValue())
 	cloned.SetACPOptions(agent.ACPOptionsValue())
+	cloned.ClaudeCode = agent.ClaudeCode.Clone()
 	return cloned
 }

@@ -340,6 +340,7 @@ func resolvedAgentFromProvider(
 	}
 	resolved.setAutoCompactWindow(cmp.Or(agent.AutoCompactWindow, provider.AutoCompactWindow))
 	resolved.setLeanEnvironment(agent.LeanEnvironmentValue())
+	resolved.ClaudeCode = agent.ClaudeCode.Clone()
 	resolved.SetSpeed(speed)
 	resolved.SetACPOptions(agent.ACPOptionsValue())
 	return resolved
